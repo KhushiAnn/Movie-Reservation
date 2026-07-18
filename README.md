@@ -317,19 +317,7 @@ docker exec -it movie-reservation-postgres psql -U movie_user -d movie_reservati
 
 ---
 
-## 📸 Screenshots
 
-> Add your own screenshots here once you've got it running locally — drop image files into `docs/screenshots/` and reference them below. A few worth capturing:
-
-| Home / Browse | Seat Selection | Watch Squad |
-|---|---|---|
-| ![Home](docs/screenshots/home.png) | ![Seats](docs/screenshots/seats.png) | ![Squad](docs/screenshots/squad.png) |
-
-| Checkout | Admin Console | Dark / Light Theme |
-|---|---|---|
-| ![Checkout](docs/screenshots/checkout.png) | ![Admin](docs/screenshots/admin.png) | ![Theme](docs/screenshots/theme.png) |
-
----
 
 ## 🔌 API Overview
 
