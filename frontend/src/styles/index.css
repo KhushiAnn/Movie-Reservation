@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   THEME TOKENS
+   Every color the app uses is a CSS variable, so switching the .dark / .light
+   class on <html> re-themes the whole UI without touching any component. The
+   Tailwind color names (bg-surface, text-on-surface, …) all resolve to these.
+   ============================================================================ */
+
+:root,
+.dark {
+  --surface: #0b1326;
+  --surface-dim: #0b1326;
+  --surface-bright: #31394d;
+  --surface-container-lowest: #060e20;
+  --surface-container-low: #131b2e;
+  --surface-container: #171f33;
+  --surface-container-high: #222a3d;
+  --surface-container-highest: #2d3449;
+  --surface-variant: #2d3449;
+  --on-surface: #dae2fd;
+  --on-surface-variant: #e4beba;
+  --outline: #ab8986;
+  --outline-variant: #5b403e;
+  --primary: #ffb3ad;
+  --on-primary: #68000a;
+  --primary-container: #ff5451;
+  --on-primary-container: #5c0008;
+  --inverse-primary: #b91a24;
+  --secondary: #bcc7de;
+  --on-secondary: #263143;
+  --secondary-container: #3e495d;
+  --on-secondary-container: #aeb9d0;
+  --tertiary: #efc200;
+  --on-tertiary: #3c2f00;
+  --tertiary-container: #cea700;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+
+  /* Non-token surfaces that need to differ per theme */
+  --glass-bg: rgba(30, 41, 59, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --hairline: rgba(255, 255, 255, 0.1);
+  --hairline-strong: rgba(255, 255, 255, 0.15);
+  --fill-subtle: rgba(255, 255, 255, 0.05);
+  --scrollbar-track: #0b1326;
+  --scrollbar-thumb: #1e293b;
+  --scrollbar-thumb-hover: #2d3449;
+  --hero-overlay-strength: 0.4;
+  --navbar-bg: #000000;
+}
+
+.light {
+  --surface: #fdf8f7;
+  --surface-dim: #efe4e2;
+  --surface-bright: #fdf8f7;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f8eeec;
+  --surface-container: #f3e8e6;
+  --surface-container-high: #ede2e0;
+  --surface-container-highest: #e7dcda;
+  --surface-variant: #f0dedb;
+  --on-surface: #231918;
+  --on-surface-variant: #5b403e;
+  --outline: #8d6f6c;
+  --outline-variant: #e0bfbb;
+  --primary: #c00012;
+  --on-primary: #ffffff;
+  --primary-container: #ff5451;
+  --on-primary-container: #ffffff;
+  --inverse-primary: #ffb3ad;
+  --secondary: #4d5b73;
+  --on-secondary: #ffffff;
+  --secondary-container: #d9e2f9;
+  --on-secondary-container: #2f3b4f;
+  --tertiary: #7a6000;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #efc200;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --hairline: rgba(0, 0, 0, 0.1);
+  --hairline-strong: rgba(0, 0, 0, 0.16);
+  --fill-subtle: rgba(0, 0, 0, 0.04);
+  --scrollbar-track: #efe4e2;
+  --scrollbar-thumb: #d9c8c5;
+  --scrollbar-thumb-hover: #c4b0ad;
+  --hero-overlay-strength: 0.55;
+  --navbar-bg: #ffffff;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    background: var(--surface);
+    color: var(--on-surface);
+    /* Smooth the theme flip */
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  vertical-align: middle;
+}
+
+.glass-panel {
+  backdrop-filter: blur(16px);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.screen-curve {
+  height: 90px;
+  width: 100%;
+  border-top: 4px solid var(--primary-container);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  filter: drop-shadow(0 -15px 15px rgba(255, 84, 81, 0.3));
+}
+
+.seat-pulse {
+  animation: pulse-ring 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

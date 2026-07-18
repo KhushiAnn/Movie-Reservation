@@ -1,0 +1,94 @@
+.app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 3rem;
+}
+
+.app__header {
+  text-align: center;
+  max-width: 480px;
+  padding: 0 1.5rem;
+}
+
+.app__eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold-dim);
+  margin-bottom: 0.5rem;
+}
+
+.app__title {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+.app__hint {
+  font-size: 0.85rem;
+  color: var(--color-dusk);
+  line-height: 1.5;
+}
+
+.app__hint code {
+  font-family: var(--font-mono);
+  background: var(--color-panel);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  color: var(--color-bone);
+}
+
+.app__form {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin: 1.75rem 0;
+}
+
+.app__label {
+  display: none;
+}
+
+.app__input {
+  width: 5.5rem;
+  padding: 0.55rem 0.7rem;
+  background: var(--color-panel);
+  border: 1px solid var(--color-panel-border);
+  border-radius: 6px;
+  color: var(--color-bone);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+}
+
+.app__button {
+  padding: 0.6rem 1.1rem;
+  background: var(--color-gold);
+  color: #2a2110;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: filter 0.12s ease;
+}
+
+.app__button:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.app__button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.app__error {
+  color: var(--color-ember-border);
+  font-size: 0.9rem;
+  max-width: 400px;
+  text-align: center;
+}
